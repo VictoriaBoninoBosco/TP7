@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Estudiantes 💜</title>
+  <link rel="stylesheet" href="style/stayl.css">
+</head>
+<body>
+  <h1>Gestor de Estudiantes 💜</h1>
+
+  <div class="form">
+    <input id="nombre" placeholder="Nombre y apellido">
+    <select id="curso">
+        <option value="1A">1A</option>
+        <option value="1B">1B</option>
+        <option value="2A">2A</option>
+        <option value="2B">2B</option>
+        <option value="3A">3A</option>
+        <option value="3B">3B</option>
+        <option value="4A">4A</option>
+        <option value="4B">4B</option>
+        <option value="5A">5A</option>
+        <option value="5B">5B</option>
+        <option value="6A">6A</option>
+        <option value="6B">6B</option>
+        <option value="7A">7A</option>
+        <option value="7B">7B</option>
+      
+    </select>
+    <input id="n1" type="number" placeholder="Nota 1">
+    <input id="n2" type="number" placeholder="Nota 2">
+    <input id="n3" type="number" placeholder="Nota 3">
+    <button id="agregar">Agregar</button>
+  </div>
+
+  <div class="botones">
+    <button id="verTodos">Ver todos</button>
+    <button id="porCurso">Filtrar por curso</button>
+    <button id="porPromedio">Promedio mayor a 6</button>
+    <button id="mejorPromedio">Mejor promedio</button>
+    <input id="buscarNombre" placeholder="Buscar por nombre">
+    <button id="buscar">Buscar</button>
+    <button id="generales">Datos generales</button>
+  </div>
+
+  <div id="resultado"></div>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
+
