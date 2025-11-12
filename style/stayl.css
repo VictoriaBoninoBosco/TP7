@@ -1,48 +1,68 @@
 body {
-    font-family: Arial;
-    background: #f9f5ff;
-    color: #3a2a55;
-    text-align: center;
-    padding: 20px;
-  }
-  
-  h1 {
-    color: #7b2cbf;
-    text-shadow: 1px 1px 3px #d5bdf0;
-  }
-  
-  .form, .botones {
-    background: #fff;
-    padding: 15px;
-    margin: 10px auto;
-    border-radius: 10px;
-    box-shadow: 0 0 8px #d8c4f3;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  
-  input, select, button {
-    padding: 6px;
-    border-radius: 6px;
-    border: 1px solid #c6aef5;
-  }
-  
-  button {
-    background: #cdb4f0;
-    cursor: pointer;
-  }
-  
-  button:hover {
-    background: #b89ee2;
-  }
-  
-  #resultado {
-    margin-top: 15px;
-    background: #fff;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 0 8px #d8c4f3;
-  }
-  
+  font-family: Arial, sans-serif;
+  background-color: #f3e8ff;
+  color: #4a0072;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(150, 100, 200, 0.2);
+}
+
+h1, h2 {
+  color: #6a00b3;
+  text-align: center;
+}
+
+.botones {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.btn {
+  background-color: #b57aff;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  margin: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #9c5be6;
+}
+
+.formulario, .filtro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+label {
+  font-weight: bold;
+  color: #5a008a;
+}
+
+input, select {
+  width: 80%;
+  padding: 6px;
+  border: 1.5px solid #cdafff;
+  border-radius: 5px;
+}
+
+.listado {
+  background-color: #f8f2ff;
+  border: 1px solid #d9b3ff;
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 10px;
+}

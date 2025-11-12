@@ -1,133 +1,243 @@
-var lista = [];
+class Estudiante{
+    constructor(nombre, apellido, curso, nota1, nota2, nota3){
+        this.nombre = nombre
+        this.apellido = apellido
+        this.curso  = curso
+        this.nota1 = nota1
+        this.nota2 = nota2
+        this.nota3 = nota3
+    }
 
-function agregar() {
+    getNombre(){
+        return this.nombre
+    }
+
+    getApellido(){
+        return this.apellido
+    }
+
+    getCurso(){
+        return this.curso
+    }
+
+    getPromedio(){
+        var promedio=(this.nota1+this.nota2+this.nota3)/3
+        return promedio
+    }
+
+    getMejorNota(){
+        if (this.nota1>this.nota2 && this.nota1>this.nota3){
+            return this.nota1
+        }
+
+        else if (this.nota2>this.nota1 && this.nota2>this.nota3){
+            return this.nota2
+        }
+
+        else {
+            return this.nota3
+        }
+    }
+
+
+    getPeorNota(){
+        if (this.nota1<this.nota2 && this.nota1<this.nota3){
+            return this.nota1
+        }
+
+        else if (this.nota2<this.nota1 && this.nota2<this.nota3){
+            return this.nota2
+        }
+
+        else {
+            return this.nota3
+        }
+    }
+
+}
+
+
+class Escuela {
+    constructor(){
+        this.ListaEstudiantes = []
+    }
+
+    agregarEstudiante(estudiante){
+        this.ListaEstudiantes.push(estudiante)
+        alert("Alumno agregado: " + estudiante.getNombre())
+    }
+
+    getEstudiantes(){
+        return this.ListaEstudiantes
+    }
+
+    getEstudiantePorCurso(curso){
+        var lista = []
+        for (var i = 0; i < this.ListaEstudiantes.length; i ++){
+            var estudiante = this.ListaEstudiantes[i]
+            if (estudiante.getCurso() == curso){
+                lista.push(estudiante)
+            }
+        }
+
+        return lista
+    }
+
+
+    getEstudiantePorPromedio(promedio){
+        var lista = []
+        for (var i = 0; i < this.ListaEstudiantes.length; i ++){
+            var estudiante = this.ListaEstudiantes[i]
+            if (estudiante.getPromedio() >= promedio){
+                lista.push(estudiante)
+            }
+        }
+
+        return lista
+    }
+
+    getPeorNota(){
+        var peorEstu = this.ListaEstudiantes[0]
+        for (var i = 0; i < this.ListaEstudiantes.length; i ++){
+            var estudiante = this.ListaEstudiantes[i]
+            if (estudiante.getPeorNota() < peorEstu.getPeorNota()){
+                peorEstu=estudiante
+            }
+        }
+        return peorEstu
+    }
+
+    getMejorNota(){
+        var MejorEstu = this.ListaEstudiantes[0]
+        for (var i = 0; i < this.ListaEstudiantes.length; i ++){
+            var estudiante = this.ListaEstudiantes[i]
+            if (estudiante.getMejorNota() > MejorEstu.getMejorNota()){
+                MejorEstu=estudiante
+            }
+        }
+        return MejorEstu
+    }
+
+    getPromedioGeneral(){
+        var suma = 0
+        for (var i = 0; i < this.ListaEstudiantes.length; i ++){
+            var estudiante = this.ListaEstudiantes[i]
+            suma += estudiante.getPromedio()
+        }  
+        var promedioGeneral = suma/this.ListaEstudiantes.length
+        return promedioGeneral
+    }
+
+    getEstudiantePorNombre(nombre){
+        for (var i = 0; i < this.ListaEstudiantes.length; i ++){
+            var estudiante = this.ListaEstudiantes[i]
+            if (estudiante.getNombre() === nombre){
+                return estudiante
+            }
+        }  
+        alert("NO SE ENCUENTRA")
+       
+    }
+}
+
+var escuela = new Escuela()
+
+function crear(){
+    document.getElementById("crear").style.display = "block"
+    document.getElementById("listar").style.display = "none"
+    document.getElementById("buscar").style.display = "none"
+}
+
+function listar(){
+    document.getElementById("crear").style.display = "none"
+    document.getElementById("listar").style.display = "block"
+    document.getElementById("buscar").style.display = "none"
+
+}
+
+function buscar(){
+    document.getElementById("crear").style.display = "none"
+    document.getElementById("listar").style.display = "none"
+    document.getElementById("buscar").style.display = "block"
+}
+
+function enviar(){
     var nombre = document.getElementById("nombre").value;
+    var apellido = document.getElementById("apellido").value;
     var curso = document.getElementById("curso").value;
-    var n1 = Number(document.getElementById("n1").value);
-    var n2 = Number(document.getElementById("n2").value);
-    var n3 = Number(document.getElementById("n3").value);
+    var nota1 = parseInt(document.getElementById("n1").value);
+    var nota2 = parseInt(document.getElementById("n2").value);
+    var nota3 = parseInt(document.getElementById("n3").value);
 
-    var promedio = (n1 + n2 + n3) / 3;
-
-    var estudiante = {
-        nombre: nombre,
-        curso: curso,
-        n1: n1,
-        n2: n2,
-        n3: n3,
-        promedio: promedio
-    };
-
-    lista.push(estudiante);
-    document.getElementById("resultado").innerHTML = "✅ Estudiante agregado!";
+    var estudiante = new Estudiante(nombre, apellido, curso, nota1, nota2, nota3)
+    escuela.agregarEstudiante(estudiante)
 }
 
-function verTodos() {
-    var result = document.getElementById("resultado");
-    result.innerHTML = "<h3>Lista de estudiantes</h3>";
+function mostrarTodos(){
+    document.getElementById("formCurso").style.display = "none"
+    document.getElementById("formPromedio").style.display = "none"
 
-    for (var i = 0; i < lista.length; i++) {
-        var e = lista[i];
-        result.innerHTML += e.nombre + " (" + e.curso + ") - Promedio: " + e.promedio.toFixed(2) + "<br>";
+    var estudiantes = escuela.getEstudiantes()
+    var contenedor = document.getElementById("listado")
+
+    contenedor.innerHTML = ""
+    for (var i = 0; i < estudiantes.length;i++){
+        var estu = estudiantes[i]
+        contenedor.innerHTML += estu.getNombre() + " " + estu.getApellido() + " Curso: " + estu.getCurso() + "<br>"
     }
 }
 
-function filtrarPorCurso() {
-    var cursoSel = document.getElementById("curso").value;
-    var result = document.getElementById("resultado");
-    result.innerHTML = "<h3>Curso " + cursoSel + "</h3>";
+function mostrarCurso(){
+    document.getElementById("formCurso").style.display = "block"
+    document.getElementById("formPromedio").style.display = "none"
+}
 
-    for (var i = 0; i < lista.length; i++) {
-        var e = lista[i];
-        if (e.curso == cursoSel) {
-            result.innerHTML += e.nombre + " - Promedio: " + e.promedio.toFixed(2) + "<br>";
-        }
+function mostrarPromedio(){
+    document.getElementById("formCurso").style.display = "none"
+    document.getElementById("formPromedio").style.display = "block"
+}
+
+function porCurso(){
+    var estudiantes = escuela.getEstudiantePorCurso(document.getElementById("cursoBuscar").value)
+    var contenedor = document.getElementById("listado")
+
+    contenedor.innerHTML = ""
+    for (var i = 0; i < estudiantes.length;i++){
+        var estu = estudiantes[i]
+        contenedor.innerHTML += estu.getNombre() + " " + estu.getApellido() + " Curso: " + estu.getCurso() + "<br>"
+    }
+}_
+
+function porPromedio(){
+    var estudiantes = escuela.getEstudiantePorPromedio(parseInt(document.getElementById("promedioBuscar").value))
+    var contenedor = document.getElementById("listado")
+
+    contenedor.innerHTML = ""
+    for (var i = 0; i < estudiantes.length;i++){
+        var estu = estudiantes[i]
+        contenedor.innerHTML += estu.getNombre() + " " + estu.getApellido() + " Promedio: " + estu.getPromedio().toFixed(2) + "<br>"
     }
 }
 
-function filtrarPromedio() {
-    var result = document.getElementById("resultado");
-    result.innerHTML = "<h3>Promedio mayor a 6</h3>";
-
-    for (var i = 0; i < lista.length; i++) {
-        var e = lista[i];
-        if (e.promedio > 6) {
-            result.innerHTML += e.nombre + " (" + e.curso + ") - Promedio: " + e.promedio.toFixed(2) + "<br>";
-        }
-    }
+function mostrarPorNombre(){
+    document.getElementById("formNombre").style.display = "block"
 }
 
-function mejorPromedio() {
-    if (lista.length == 0) {
-        document.getElementById("resultado").innerHTML = "No hay estudiantes.";
-        return;
-    }
+function porNombre(){
+    var estu = escuela.getEstudiantePorNombre(document.getElementById("nombreBuscar2").value)
+    var contenedor = document.getElementById("resultado")
 
-    var mejor = lista[0];
-    for (var i = 1; i < lista.length; i++) {
-        if (lista[i].promedio > mejor.promedio) {
-            mejor = lista[i];
-        }
-    }
-//to fixed para poner 2 digitos
+    contenedor.innerHTML += estu.getNombre() + " " + estu.getApellido() + " Nombre: " + estu.getCurso() + "<br>"
+}
+
+function mostrarMejorPromedio(){
+    var estudiante = escuela.getMejorNota()
+
+    document.getElementById("resultado").innerHTML = estudiante.getNombre() + " " + estudiante.getApellido() + " - " + estudiante.getPromedio()
+
+}
+function mostrarEnGeneral(){
+    var promedio = escuela.getPromedioGeneral()
     document.getElementById("resultado").innerHTML =
-        "⭐ El mejor promedio es de " + mejor.nombre + " (" + mejor.promedio.toFixed(2) + ")";
+    "Promedio general: " + promedio.toFixed(2) + "<br> Cantidad de estudiantes: " + escuela.getEstudiantes().length
 }
-//tolowercase para poner todo en minusculas
-function buscarNombre() {
-    var nombreBuscado = document.getElementById("buscarNombre").value.toLowerCase();
-    var result = document.getElementById("resultado");
-    var encontrado = false;
-
-    for (var i = 0; i < lista.length; i++) {
-        var e = lista[i];
-        if (e.nombre.toLowerCase() == nombreBuscado) {
-            result.innerHTML = "🔎 " + e.nombre + " (" + e.curso + ") - Promedio: " + e.promedio.toFixed(2);
-            encontrado = true;
-        }
-    }
-
-    if (!encontrado) {
-        result.innerHTML = "❌ Estudiante no encontrado";
-    }
-}
-
-function datosGenerales() {
-    if (lista.length == 0) {
-        document.getElementById("resultado").innerHTML = "No hay estudiantes.";
-        return;
-    }
-
-    var suma = 0;
-    var mejorNota = 0;
-    var peorNota = 10;
-
-    for (var i = 0; i < lista.length; i++) {
-        var e = lista[i];
-        suma += e.promedio;
-
-        if (e.n1 > mejorNota) mejorNota = e.n1;
-        if (e.n2 > mejorNota) mejorNota = e.n2;
-        if (e.n3 > mejorNota) mejorNota = e.n3;
-
-        if (e.n1 < peorNota) peorNota = e.n1;
-        if (e.n2 < peorNota) peorNota = e.n2;
-        if (e.n3 < peorNota) peorNota = e.n3;
-    }
-
-    var promedioGeneral = (suma / lista.length).toFixed(2);
-
-    var result = document.getElementById("resultado");
-    result.innerHTML = "<b>Promedio general:</b> " + promedioGeneral + "<br>";
-    result.innerHTML += "<b>Mejor nota:</b> " + mejorNota + "<br>";
-    result.innerHTML += "<b>Peor nota:</b> " + peorNota + "<br>";
-    result.innerHTML += "<b>Cantidad de estudiantes:</b> " + lista.length;
-}
-
-document.getElementById("agregar").onclick = agregar;
-document.getElementById("verTodos").onclick = verTodos;
-document.getElementById("porCurso").onclick = filtrarPorCurso;
-document.getElementById("porPromedio").onclick = filtrarPromedio;
-document.getElementById("mejorPromedio").onclick = mejorPromedio;
-document.getElementById("buscar").onclick = buscarNombre;
-document.getElementById("generales").onclick = datosGenerales;
